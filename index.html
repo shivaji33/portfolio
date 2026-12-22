@@ -1,289 +1,300 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanyasinaidu (Shivaji) Pilla · Senior Software Engineer</title>
+<meta name="description" content="Shivaji Pilla, Senior Software Engineer at Visa. Experience, projects, education and resume.">
+<script>
+let preference;
+try{preference=localStorage.getItem('portfolio-theme')}catch{}
+function applyTheme(){
+ document.documentElement.dataset.theme=preference==='light'?'light':'dark';
+}
+applyTheme();
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;color:#191918;font:18px/1.6 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+a:hover,button:hover{color:#16489d}
+:focus-visible{outline:3px solid #528aea;outline-offset:3px}
+header,.pill,footer{display:flex;align-items:center;justify-content:space-between}
+header{position:fixed;z-index:2;top:26px;left:50%;transform:translateX(-50%);padding:12px 18px 12px 27px;border:1px solid #eee;border-radius:50px;background:#fffffff5;box-shadow:0 7px 26px #16161a17,0 2px 6px #1111;font-size:15px}
+#toggle{background:#f5f5f6;border-radius:50px}
 
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="assets/favicon/favicon-16x16.png">
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
-    integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <title>Sanyasinaidu Pilla</title>
-</head>
 
-<body class="dark-mode">
-  <div class="more-btn">
-    <button type="button" class="speed-dial-btn" id="speedDialBtn">
-      <i class="fa-solid fa-plus" id="more-btn-icon"></i></button>
-    <ul class="list-unstyled p-0 mb-0 short-cut-items" id="navigationList">
-      <li id="night-mode" title="Theme"><i class="fa-solid fa-moon"></i></li>
-      <li><a href="#home" title="Home"><i class="fa-solid fa-house"></i></a></li>
-      <li><a href="#info" title="About"><i class="fa-solid fa-circle-info"></i></a></li>
-      <li><a href="#skills" title="Skills"><i class="fa-solid fa-code"></i></a></li>
-      <li><a href="#work" title="Work"><i class="fa-solid fa-briefcase"></i></a></li>
-      <li><a href="#education" title="Education"><i class="fa-solid fa-book"></i></a></li>
-    </ul>
-  </div>
+#toggle{width:40px;height:40px;display:grid;place-items:center}
+svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pill{background:#191918;color:white;border-radius:60px;padding:8px 20px;font-weight:bold;gap:10px;justify-content:center;transition:.2s}
+.pill:hover{color:white;background:#303034;transform:translateY(-2px)}
+nav{position:absolute;right:10px;top:calc(100% + 10px);background:white;padding:10px;width:210px;box-shadow:0 8px 28px #1112;border-radius:22px}
+nav a{display:block;padding:10px 16px;border-radius:14px}
+nav a:hover{background:#f5f5f6}
+main,footer{width:min(724px,89%);margin:auto}
+#home{text-align:center;padding:180px 0 102px}
+em,h2{font:italic 36px/1.25 Georgia,serif;letter-spacing:-1px}
+em{font-size:42px;color:#444448}
+.wave{display:inline-block;font:normal .88em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;vertical-align:.02em;transform-origin:75% 80%;animation:hello 1.6s ease .3s}
+@keyframes hello{20%,60%{transform:rotate(20deg)}40%,80%{transform:rotate(-10deg)}}
+h1{font-size:clamp(32px,6vw,55px);letter-spacing:-.055em;line-height:1.12;margin:4px 0 15px;text-wrap:balance}
+.role{font-size:22px;letter-spacing:-.5px}
+.role a{font-weight:900;font-style:italic;color:#163b91}
+#home .pill{font-weight:400;width:172px;height:56px;margin:14px auto 0;font-size:17px;gap:16px}
+section,footer{border-top:1px solid #eaeaea;padding:50px 0 65px}
+.label{font-size:15px;letter-spacing:2px;font-weight:bold;color:#626264;text-transform:uppercase}
 
-  <div class="wrapper" data-bs-spy="scroll" data-bs-target="navigation-list" data-bs-offset="0">
-    <!-- Home -->
-    <div class="home d-flex justify-content-center align-items-center" id="home">
-      <div class="container">
-        <div class="d-flex justify-content-around align-items-center">
-          <div class="profile-pic">
-            <img src="./assets/sunny.jpg" alt="Sunny">
-          </div>
-          <div class="user-basic-details mt-5">
-            <h2>Hi <span class="wave">👋🏻</span></h2>
-            <h1 class="name-font">I'm Sanyasinaidu (Shivaji)</h1>
-            <h3 class="type-write mt-4">
-              <span class="typed-text"></span>
-              <span class="cursor blink">&nbsp;</span>
-            </h3>
-            <a href="https://drive.google.com/file/d/1FrkdJ0llyNPcvdluEp1BXbp_cRhBhWYq/view?usp=share_link"
-              target="_blank" class="btn btn-pink mt-3">View Resume</a>
-            <ul class="social-networks list-unstyled">
-              <li>
-                <a href="https://github.com/shivaji33" target="_blank">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://in.linkedin.com/in/spilla8" target="_blank"><i
-                    class="fa-brands fa-linkedin-in"></i></a>
-              </li>
-              <li>
-                <a href="mailto:naidupilla84@gmail.com" target="_blank"><i class="fa-solid fa-envelope"></i></a>
-              </li>
-              <li>
-                <a href="https://api.whatsapp.com/send?phone=+918142782874" target="_blank">
-                  <i class="fa-brands fa-whatsapp"></i>
-                </a>
-              </li>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- About -->
 
-    <div class="about-me" id="info">
-      <div class="container">
-        <h1 class="about-me-title text-center text-uppercase" data-aos="fade-up" data-aos-duration="1000">
-          <span>About</span>
-        </h1>
-        <h6 class="mt-5 text-center" data-aos="fade-up" data-aos-duration="1000">
-          Hello, I'm an experienced Software Engineer with expertise in web development. I enjoy creating things that
-          exist on the internet.
-        </h6>
-        <h6 class="mt-4 text-center" data-aos="fade-up" data-aos-duration="1000">
-          Currently, I am working as an Senior Software engineer at <a class="current-company-url" target="_blank"
-            href="https://visa.co.in">Visa</a>.
-        </h6>
-      </div>
-    </div>
+h2{margin:37px 0 15px}
+p{font-size:21px;color:#626264;margin:12px 0}
+article{padding:24px 0;border-bottom:1px solid #eee}
+article:last-child{border:0}
+small{color:#69696a}
+aside,footer{display:flex;gap:22px;flex-wrap:wrap;font-size:16px;font-weight:bold}
+aside{margin-top:24px}
 
-    <div class="skills mt-5" id="skills">
-      <div class="container">
-        <h1 class="text-center text-uppercase" data-aos="fade-up" data-aos-duration="1000">
-          <span>Skills</span>
-        </h1>
-        <div class="mt-5 row">
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/html-5.png" alt="HTML5">
-            <p style="color: #e34c26;">HTML5</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/css-3.png" alt="CSS3">
-            <p style="color: #264de4;">CSS3</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/logo.svg" alt="SASS" style="width: 130px;">
-            <p style="color: #bf4080;">SASS</p>
-          </div>
+#projects{padding-bottom:75px}
+footer{justify-content:flex-start}
+footer a:last-child{margin-left:auto}
+@media(max-width:600px){
+header{top:14px;padding:9px 11px;font-size:13px}
 
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/javascript.png" alt="JS">
-            <p style="color: #ffc107;">Javascript</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000"> <img
-              src="assets/skills-icons/ts.png" alt="TS">
-            <p style="color: #007acc;">Typescript</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/reactjs.png" alt="reactjs">
-            <p style="color: #61dafb;">React</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/redux.svg" alt="redux">
-            <p style="color: #764abc;">Redux</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000"><img
-              src="assets/skills-icons/angular.png" alt="Angular">
-            <p style="color: #dd1b16;">Angular</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img
-              src="assets/skills-icons/kisspng-reactive-programming-reactive-extensions-computer-bending-time-with-schedulers-and-rxjs-5-by-gerard-5bfe9b9f907df1.2768833115434126395919.png"
-              alt="RXJS">
-            <p style="color: #d81b60;">RxJS</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/node.png" alt="Node">
-            <p style="color: #3c873a;">NodeJs</p>
-          </div>
+header .pill{padding:9px 12px;gap:4px}
+#home{padding:145px 0 76px}
+em{font-size:32px}
+.role{font-size:17px}
+section,footer{padding:34px 0 45px}
 
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/mdb.png" alt="Mongodb">
-            <p style="color: #4DB33D;">MongoDB</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/jest.png" alt="Jest">
-            <p style="color: #9a405b;">Jest</p>
-          </div>
-          <div class="skill-icon col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000">
-            <img src="assets/skills-icons/git.png" alt="git">
-            <p style="color: #e24329;">Git</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="work-experience mt-5" id="work">
-      <div class="container">
-        <h1 class="text-center text-uppercase" data-aos="fade-up" data-aos-duration="1000">
-          <span>
-            Work Experience
-          </span>
-        </h1>
-        <div class="work-timeline" data-aos="fade-up" data-aos-duration="1000">
-          <ul class="list-unstyled">
-            <li class="work-timeline-item progress-line clearfix">
-              <div class="timeline-year">
-                <p>OCT, 2024 - Present</p>
-              </div>
-              <div class="timeline-content">
-                <h3>Senior Software Engineer @ Visa Inc</h3>
-                <p>
-                 ...
-                </p>
-              </div>
-            </li>
-            <li class="work-timeline-item progress-line clearfix">
-              <div class="timeline-year">
-                <p>Dec, 2022 - OCT, 2024</p>
-              </div>
-              <div class="timeline-content">
-                <h3>SDE 1 @ NINJACART (63ideas Infolabs Private Limited)</h3>
-                <p>
-                  Responsible for handling different projects like Ninja App (Ninja Mandi), FreeWheel App for CH &amp; Admin Tool.
-                </p>
-                <ul style="margin-bottom: 1rem;">
-                  <li>Single handedly migrated Ninja profile, KYC and Bank details module from Angular to React.</li>
-                  <li>Developed Task Management Tool (dynamic jsonforms based on the task), which is an internal tool for CH’s daily tasks used by the entire organisation.</li>
-                  <li>Implemented a micro frontend architecture (MFE) for Ninja App, improving maintainability, accelerating development cycles, and increasing scalability.</li>
-                  <li>Contributed to the Web UI Library (NPM Package) used in most of the organisation's projects.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="work-timeline-item progress-line clearfix">
-              <div class="timeline-year">
-                <p>Aug, 2021 - Dec, 2022</p>
-              </div>
-              <div class="timeline-content">
-                <h3>Senior Software Developer @ INFOSYS</h3>
-                <p>
-                  I worked as a MEAN/MERN stack developer for <b class="highlighted-text">T-Mobile</b> Network apps, where I
-                  contributed
-                  to the development of new features and functionalities. I went through
-                  the existing code base, removed unused code/classes,
-                  and built reusable components to increase the application performance.</p>
-              </div>
-            </li>
 
-            <li class="work-timeline-item progress-line clearfix">
-              <div class="timeline-year">
-                <p>Jan, 2019 - May, 2021</p>
-              </div>
-              <div class="timeline-content">
-                <h3>Software Developer @ EWIGTECH</h3>
-                <p>I started my professional career as a Junior Software Engineer, coming from an Electronics
-                  background. To be honest, I had no idea what coding was, and I struggled with looping through an array
-                  in my initial days. However, I slowly started learning the core concepts of JavaScript. I read a lot
-                  of tech blogs, practiced extensively, and improved my technical skills.</p>
-                <p>At Ewig, I developed multiple projects such as Fligital, Exam Tracker, and La Excellence using the <b
-                    class="highlighted-text">Angular</b> framework.</p>
-              </div>
-
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="Projects mt-5" id="work">
-      <div class="container">
-        <h1 class="text-center text-uppercase" data-aos="fade-up" data-aos-duration="1000">
-          <span>
-            Projects
-          </span>
-        </h1>
-        <div class="project-list">
-          <div class="project">
-            <h4><a href="https://video-chat-ui.onrender.com" target="_blank">Video Call App <i class="fa-solid fa-link pl-1"></i></a></h4>
-            <p class="">This is an real-time video call application using modern web technologies including React for the frontend, Node.js
-              for the backend, <a target="_blank" href="https://peerjs.com/">PeerJS</a> for peer-to-peer communication, and <a target="_blank" href="https://socket.io/">Socket.IO</a> for real-time signaling.</p>
-              <p><strong>Technologies Used:</strong> React, Node.js, PeerJS, Socket.IO</p>
-              <p><a target="_blank" href="https://github.com/shivaji33/video-chat-ui"><strong>Github Repo</strong></a></p>
+h2{font-size:29px;margin-top:27px}
+p{font-size:18px}
+footer{gap:13px;font-size:14px}
+}
+@media(max-width:365px){header .pill svg{display:none}}
+nav{max-height:calc(100dvh - 110px);overflow-y:auto}
+h2,.role{text-wrap:balance}
+p{overflow-wrap:anywhere}
+@media(max-width:900px){
+  #toggle,header .pill,aside a,footer a{min-height:44px}
+  #toggle{width:44px}
+  aside a,footer a{display:flex;align-items:center}
+  #home{padding-block:clamp(126px,18svh,165px) clamp(54px,9svh,85px)}
+  h1{font-size:clamp(32px,9.5vw,43px)}
+  #home .pill{margin-top:22px}
+  p{font-size:clamp(17px,2.65vw,20px)}
+}
+@media(max-width:600px){
+  footer{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 12px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  footer a:last-child{grid-area:1/3/3/4}
   
-            </div>
-        </div>
-      </div>
-    </div>
+  .role{font-size:clamp(16px,4.4vw,19px)}
+}
+@media(max-height:500px){
+  header{top:8px;padding-block:5px}
+  html{scroll-padding-top:78px}
+  #home{padding-block:84px 32px}
+  h1{font-size:clamp(28px,5vw,42px);margin-bottom:6px}
+  em{font-size:28px}
+  #home .pill{margin-top:12px;height:46px}
+  nav{max-height:calc(100dvh - 82px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h2.label{font-family:Arial,sans-serif;font-style:normal;margin:0 0 16px}
+article:last-child{padding-bottom:0}
+ .work-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.work-heading h2{margin:0}
+.views{display:flex;background:#f4f4f5;border-radius:32px;padding:4px}
+.views button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;color:#595959;min-height:40px;padding:0 15px;border-radius:24px}
+.views button:hover{color:black;background:#ebebec}
+.views [aria-pressed=true]{background:white;color:#191918;box-shadow:0 1px 5px #0002}
+#jobs[data-layout=timeline] article{position:relative;padding-left:30px;border:0}
+#jobs[data-layout=timeline] article:not(:last-child):before{content:"";position:absolute;left:6px;top:39px;height:100%;width:1px;background:#d9d9dd}
+#jobs[data-layout=timeline] article:after{content:"";position:absolute;left:1px;top:34px;width:8px;height:8px;background:white;border:2px solid #aaa;border-radius:50%}
+#jobs[data-layout=timeline] article.current:after{background:#179653;border-color:#179653;box-shadow:0 0 0 4px #e2f6ea}
+#jobs[data-layout=list] .current small:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#179653;margin-right:10px;box-shadow:0 0 0 3px #e2f6ea}
+@media(max-width:620px){
+.views{width:100%}.views button{flex:1;padding:0 4px;min-height:44px;font-size:13px;gap:4px}
+}
+.stack{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:15px 0 0;padding:0;list-style:none}
+.stack li{font-size:14px;line-height:1.5;color:#404046;background:#f5f5f6;border:1px solid #e9e9ec;padding:4px 12px;border-radius:20px}
+header{width:max-content;max-width:94%;gap:16px;padding-inline:12px}
+header .pill{white-space:nowrap}
+nav{left:0;right:auto}
+@media(min-width:760px){
+ #toggle{display:none}
+ header{gap:10px;padding:9px 10px 9px 14px}
+ nav[hidden],nav{display:flex;position:static;width:auto;max-height:none;overflow:visible;background:none;box-shadow:none;padding:0}
+ nav a{white-space:nowrap;padding:10px 12px;border-radius:25px}
+}
+.home-name{display:flex;align-items:center;gap:7px;white-space:nowrap;min-height:44px;font-weight:700;letter-spacing:-.35px}
 
-    <div class="educational-background mt-5" id="education">
-      <div class="container">
-        <h1 class="text-center text-uppercase" data-aos="fade-up" data-aos-duration="1000">
-          <span>
-            Education
-          </span>
-        </h1>
+.home-name .full{display:none}
+@media(min-width:980px){.home-name .full{display:inline}.home-name .short{display:none}}
+@media(max-width:365px){header{gap:9px;padding-inline:8px}}
+aside a,footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+aside svg,footer svg,.pill svg{flex:none;stroke-width:1.9}
+footer a:nth-child(2) svg{stroke-width:3}
+@media(max-width:680px){footer{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 10px;font-size:14px}footer a:last-child{grid-area:1/3/3/4}}
+@media(max-width:365px){footer a,aside a{gap:5px}aside{gap:16px;font-size:15px}}
+footer .back-top{justify-content:center;gap:8px;padding:0 16px;border-radius:30px;background:#191918;color:white;font-size:14px;white-space:nowrap}
+.back-top:hover,.back-top:focus-visible{background:#383838}
+@media(prefers-reduced-motion:no-preference){
+ .back-top svg{transition:transform .18s ease}
+ .back-top:is(:hover,:focus-visible) svg{transform:translateY(-3px)}
+}
+@media(max-width:460px){
+ footer .back-top{width:46px;height:46px;padding:0}
+ .back-top span{display:none}
+}
+#theme{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f5f5f6}
+#theme:hover{background:#e6e6ea}
+html[data-theme=light] .sun,html[data-theme=dark] .moon{display:none}
+@media(max-width:390px){header{gap:7px;padding-inline:7px}}
+@media(max-width:345px){header .pill{font-size:12px;padding-inline:9px}}
+html[data-theme=dark]{color-scheme:dark;background:#0d0d12;color:#f5f5f6}
+[data-theme=dark] body{color:inherit}
+[data-theme=dark] header{background:#191920fa;border-color:#393a40;box-shadow:0 8px 26px #0005}
+@media(max-width:759.98px){[data-theme=dark] nav{background:#202125;box-shadow:0 8px 28px #0006}}
+[data-theme=dark] :is(#theme,#toggle,.views,nav a:hover){background:#2d2e33}
+[data-theme=dark] :is(em,p,small,.label,.views button){color:#bdbec6}
+[data-theme=dark] :is(a:hover,button:hover,.role a){color:#c4b5fd}
+[data-theme=dark] :is(#theme:hover,.views button:hover,.views [aria-pressed=true]){color:white;background:#46474e}
+[data-theme=dark] :is(section,footer,article){border-color:#303137}
+[data-theme=dark] .stack li{background:#222328;color:#d8d9df;border-color:#34353c}
+[data-theme=dark] :is(.pill,.back-top){background:#f4f4f5;color:#161719}
+[data-theme=dark] :is(.pill,.back-top):hover{background:#dcdde2}
+[data-theme=dark] #jobs[data-layout=timeline] article:not(:last-child):before{background:#474850}
+[data-theme=dark] #jobs[data-layout=timeline] article:after{background:#0d0d12;border-color:#8d8e98}
+[data-theme=dark] #jobs[data-layout=timeline] article.current:after,[data-theme=dark] #jobs[data-layout=list] .current small:before{background:#34d399;border-color:#34d399;box-shadow:0 0 0 4px #1a392b}
+html{--accent:#6941bf;--on-accent:white;--ink:#6540ac;--tint:#f6f2ff;--edge:#e7dffa;--glow:#ab83ff24}
+html[data-theme=dark]{--accent:#b398ff;--on-accent:#170d30;--ink:#c9b6ff;--tint:#201b2e;--edge:#372c50;--glow:#8451ff29}
+body{background:radial-gradient(ellipse min(650px,95vw) 325px at 50% 215px,var(--glow),transparent) no-repeat}
+html[data-theme] :is(em,.label,aside a,.role a,nav a[aria-current],#theme){color:var(--ink)}
+html[data-theme] :is(#home .pill,.views button[aria-pressed=true],footer .back-top){background:var(--accent);color:var(--on-accent)}
+#home .pill{box-shadow:0 5px 24px #8451ff26}
+html[data-theme] .stack li{background:var(--tint);border-color:var(--edge);color:var(--ink)}
+html[data-theme] nav a[aria-current]{background:var(--tint)}
+html[data-theme] :is(nav a,.home-name,footer a:not(.back-top),aside a):hover{color:var(--accent)}
+html[data-theme] #home .pill:hover{filter:brightness(1.08)}
+:focus-visible{outline-color:var(--accent)}
+::selection{background:var(--accent);color:var(--on-accent)}
+@keyframes current-role-pulse{
+  0%{box-shadow:0 0 0 3px var(--halo),0 0 0 3px var(--pulse)}
+  75%,100%{box-shadow:0 0 0 3px var(--halo),0 0 0 11px transparent}
+}
+@media(prefers-reduced-motion:no-preference){
+  #jobs[data-layout=timeline] article.current:after,
+  #jobs[data-layout=list] .current small:before{
+    --halo:rgba(23,150,83,.14);
+    --pulse:rgba(23,150,83,.32);
+    animation:current-role-pulse 2.4s ease-out infinite;
+  }
+  [data-theme=dark] #jobs[data-layout=timeline] article.current:after,
+  [data-theme=dark] #jobs[data-layout=list] .current small:before{
+    --halo:rgba(52,211,153,.14);
+    --pulse:rgba(52,211,153,.36);
+  }
+}
+.job-head{display:flex;align-items:center;gap:14px;line-height:1.4}
+.job-head small{display:inline-block;margin-bottom:4px}
+.brand{flex:none;width:50px;height:50px;border-radius:13px;padding:5px;background:white;border:1px solid #e6e6eb;object-fit:contain}
+.brand.Ninjacart,.brand.Ewigtech{padding:9px}
+@media(max-width:480px){.brand{width:44px;height:44px}.job-head{gap:10px;align-items:flex-start}.job-head strong{font-size:16px}}
+#education .job-head{align-items:flex-start}
+#education p{margin:6px 0 0}
+</style>
+<header>
+<button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
+<a class="home-name" href="#home" ><span class="full">Sanyasinaidu (Shivaji) Pilla</span><span class="short">Shivaji</span></a>
+<nav id="menu" hidden><a href="#timeline">Work Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<button id="theme" aria-label="Dark mode" aria-pressed="false">
+<svg class="moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+<svg class="sun" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button>
+<a class="pill" href="mailto:naidupilla84@gmail.com">Get in touch</a>
 
-        <div class="education-timeline mt-5" data-aos="fade-up" data-aos-duration="1000">
-          <div class="education-timeline-item col">
-            <h3>Intermediate</h3>
-
-            <h5>MPC</h5>
-            <h6>2012-2014</h6>
-            <p class="mb-0">Sri Ganesh Junior college, Chodavaram</p>
-          </div>
-          <div class="col p-3 position-relative study-emoji">
-
-          </div>
-          <div class="education-timeline-item btech-item col">
-            <h3>Btech</h3>
-            <h5>ECE</h5>
-            <h6>2014-2018</h6>
-            <p class="mb-0">Godavari Institute of Engineering and Technology, Rajamahendravaram</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="end-credits mt-5">
-      <div class="container">
-        Feel free to copy the source code <a style="color: #000;" target="_blank"
-          href="https://github.com/shivaji33/portfolio">@Github</a>
-        <p class="mb-0">“Everything is a copy of a copy of a copy.”</p>
-      </div>
-    </div>
-  </div>
-  <!-- scripts -->
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="./scripts.js"></script>
-</body>
-
+</header>
+<main>
+<div id="home">
+<em>Hello <span class="wave">👋</span></em>
+<h1>I’m Sanyasinaidu (Shivaji) Pilla</h1>
+<div class="role">Senior Software Engineer at <a href="https://visa.co.in">VISA</a></div>
+<a class="pill" href="https://drive.google.com/file/d/1FrkdJ0llyNPcvdluEp1BXbp_cRhBhWYq/view?usp=share_link" target="_blank" rel="noopener">Resume<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM13 2v6h6M8 12h7M8 16h5"/></svg></a>
+</div>
+<section id="timeline"><div class="work-heading"><h2 class="label">Work Experience</h2>
+<div class="views" role="group" aria-label="Work experience layout">
+<button data-view="timeline" aria-pressed="true" aria-controls="jobs"><svg width="16" height="16" aria-hidden="true"><path d="M4 5v6M9 3h5M9 13h5"/><circle cx="4" cy="3" r="2"/><circle cx="4" cy="13" r="2"/></svg>Timeline</button>
+<button data-view="list" aria-pressed="false" aria-controls="jobs"><svg width="16" height="16" aria-hidden="true"><path d="M2 3h.3M2 8h.3M2 13h.3M6 3h8M6 8h8M6 13h8"/></svg>List</button>
+</div></div>
+<div id="jobs" data-layout="timeline">
+<article class="current"><div class="job-head"><img alt="" class="brand Visa" src="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VmlzYTwvdGl0bGU+PHBhdGggZmlsbD0iIzE0MzRjYiIgZD0iTTkuMTEyIDguMjYyTDUuOTcgMTUuNzU4SDMuOTJMMi4zNzQgOS43NzVjLS4wOTQtLjM2OC0uMTc1LS41MDMtLjQ2MS0uNjU4QzEuNDQ3IDguODY0LjY3NyA4LjYyNyAwIDguNDc5bC4wNDYtLjIxN2gzLjNhLjkwNC45MDQgMCAwMS44OTQuNzY0bC44MTcgNC4zMzggMi4wMTgtNS4xMDJ6bTguMDMzIDUuMDQ5Yy4wMDgtMS45NzktMi43MzYtMi4wODgtMi43MTctMi45NzIuMDA2LS4yNjkuMjYyLS41NTUuODIyLS42MjhhMy42NiAzLjY2IDAgMDExLjkxMy4zMzZsLjM0LTEuNTlhNS4yMDcgNS4yMDcgMCAwMC0xLjgxNC0uMzMzYy0xLjkxNyAwLTMuMjY2IDEuMDItMy4yNzggMi40NzktLjAxMiAxLjA3OS45NjMgMS42OCAxLjY5OCAyLjA0Ljc1Ni4zNjcgMS4wMS42MDMgMS4wMDYuOTMxLS4wMDUuNTA0LS42MDIuNzI1LTEuMTYuNzM0LS45NzUuMDE1LTEuNTQtLjI2My0xLjk5Mi0uNDczbC0uMzUxIDEuNjQyYy40NTMuMjA4IDEuMjg5LjM5IDIuMTU2LjM5OCAyLjAzNyAwIDMuMzctMS4wMDYgMy4zNzctMi41NjRtNS4wNjEgMi40NDdIMjRsLTEuNTY1LTcuNDk2aC0xLjY1NmEuODgzLjg4MyAwIDAwLS44MjYuNTVsLTIuOTA5IDYuOTQ2aDIuMDM2bC40MDUtMS4xMmgyLjQ4OHptLTIuMTYzLTIuNjU2bDEuMDItMi44MTUuNTg4IDIuODE1em0tOC4xNi00Ljg0bC0xLjYwMyA3LjQ5Nkg4LjM0bDEuNjA1LTcuNDk2eiIvPjwvc3ZnPg=="><div><small>Oct 2024 – Present</small><br><strong>Visa · Senior Software Engineer</strong></div></div>
+<ul class="stack" aria-label="Tech stack"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Redux</li><li>React Native</li><li>Webpack</li><li>Rollup</li><li>Jest</li><li>ES6</li><li>WebAuthn</li><li>FIDO2</li></ul></article>
+<article><div class="job-head"><img alt="" class="brand Ninjacart" src="data:image/png;base64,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"><div><small>Dec 2022 – Oct 2024</small><br><strong>Ninjacart · Software Development Engineer I</strong></div></div><p>I built a task management tool for CHs to manage their daily work. The tool generates a form for each task type from a JSON configuration and is used across the entire organization.</p><p>I also introduced micro frontends in the Ninja app and contributed to the shared UI library.</p>
+<ul class="stack" aria-label="Tech stack"><li>React</li><li>Next.js</li><li>Angular</li><li>TypeScript</li><li>Node.js</li><li>Redux</li><li>React Native</li><li>Webpack</li><li>Rollup</li><li>Jest</li></ul></article>
+<article><div class="job-head"><img alt="" class="brand Infosys" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgo8c3ZnCiAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgeG1sbnM6Y2M9Imh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL25zIyIKICAgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIgogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zOnNvZGlwb2RpPSJodHRwOi8vc29kaXBvZGkuc291cmNlZm9yZ2UubmV0L0RURC9zb2RpcG9kaS0wLmR0ZCIKICAgeG1sbnM6aW5rc2NhcGU9Imh0dHA6Ly93d3cuaW5rc2NhcGUub3JnL25hbWVzcGFjZXMvaW5rc2NhcGUiCiAgIGlkPSJzdmcyIgogICBzb2RpcG9kaTp2ZXJzaW9uPSIwLjMyIgogICBpbmtzY2FwZTp2ZXJzaW9uPSIwLjQ2IgogICB3aWR0aD0iNDAwIgogICBoZWlnaHQ9IjE2MCIKICAgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIKICAgc29kaXBvZGk6ZG9jbmFtZT0iaW5meS5zdmciCiAgIHZlcnNpb249IjEuMCIKICAgaW5rc2NhcGU6b3V0cHV0X2V4dGVuc2lvbj0ib3JnLmlua3NjYXBlLm91dHB1dC5zdmcuaW5rc2NhcGUiPjxtZXRhZGF0YQogICAgIGlkPSJtZXRhZGF0YTciPjxyZGY6UkRGPjxjYzpXb3JrCiAgICAgICAgIHJkZjphYm91dD0iIj48ZGM6Zm9ybWF0PmltYWdlL3N2Zyt4bWw8L2RjOmZvcm1hdD48ZGM6dHlwZQogICAgICAgICAgIHJkZjpyZXNvdXJjZT0iaHR0cDovL3B1cmwub3JnL2RjL2RjbWl0eXBlL1N0aWxsSW1hZ2UiIC8+PC9jYzpXb3JrPjwvcmRmOlJERj48L21ldGFkYXRhPjxkZWZzCiAgICAgaWQ9ImRlZnM1Ij48aW5rc2NhcGU6cGVyc3BlY3RpdmUKICAgICAgIHNvZGlwb2RpOnR5cGU9Imlua3NjYXBlOnBlcnNwM2QiCiAgICAgICBpbmtzY2FwZTp2cF94PSIwIDogNTI2LjE4MTA5IDogMSIKICAgICAgIGlua3NjYXBlOnZwX3k9IjAgOiAxMDAwIDogMCIKICAgICAgIGlua3NjYXBlOnZwX3o9Ijc0NC4wOTQ0OCA6IDUyNi4xODEwOSA6IDEiCiAgICAgICBpbmtzY2FwZTpwZXJzcDNkLW9yaWdpbj0iMzcyLjA0NzI0IDogMzUwLjc4NzM5IDogMSIKICAgICAgIGlkPSJwZXJzcGVjdGl2ZTkiIC8+PC9kZWZzPjxzb2RpcG9kaTpuYW1lZHZpZXcKICAgICBpbmtzY2FwZTp3aW5kb3ctaGVpZ2h0PSI3NTAiCiAgICAgaW5rc2NhcGU6d2luZG93LXdpZHRoPSIxMjgwIgogICAgIGlua3NjYXBlOnBhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBndWlkZXRvbGVyYW5jZT0iMTAuMCIKICAgICBncmlkdG9sZXJhbmNlPSIxMC4wIgogICAgIG9iamVjdHRvbGVyYW5jZT0iMTAuMCIKICAgICBib3JkZXJvcGFjaXR5PSIxLjAiCiAgICAgYm9yZGVyY29sb3I9IiM2NjY2NjYiCiAgICAgcGFnZWNvbG9yPSIjZmZmZmZmIgogICAgIGlkPSJiYXNlIgogICAgIHNob3dncmlkPSJmYWxzZSIKICAgICBpbmtzY2FwZTp6b29tPSIyLjAxMTExMTEiCiAgICAgaW5rc2NhcGU6Y3g9IjI0MS41MzE4NiIKICAgICBpbmtzY2FwZTpjeT0iMTA0LjcyOTQiCiAgICAgaW5rc2NhcGU6d2luZG93LXg9Ii04IgogICAgIGlua3NjYXBlOndpbmRvdy15PSItOCIKICAgICBpbmtzY2FwZTpjdXJyZW50LWxheWVyPSJnMTEiIC8+PGcKICAgICBpZD0iZzExIgogICAgIGlua3NjYXBlOmdyb3VwbW9kZT0ibGF5ZXIiCiAgICAgaW5rc2NhcGU6bGFiZWw9InNhcC1wcmFjdGljZSIKICAgICB0cmFuc2Zvcm09Im1hdHJpeCgxLjI1LDAsMCwtMS4yNSwtNTc0LjAwMjUzLDYwMi45NDUwOSkiPjx0ZXh0CiAgICAgICB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw1OS43NTk5LDYzLjkpIgogICAgICAgaWQ9InRleHQyOSI+PHRzcGFuCiAgICAgICAgIHN0eWxlPSJmb250LXNpemU6OHB4O2ZvbnQtdmFyaWFudDpub3JtYWw7Zm9udC13ZWlnaHQ6NTAwO3dyaXRpbmctbW9kZTpsci10YjtmaWxsOiNmZmZmZmY7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmU7Zm9udC1mYW1pbHk6VW5pdmVyc0NvbmRlbnNlZDstaW5rc2NhcGUtZm9udC1zcGVjaWZpY2F0aW9uOlVuaXZlcnNDb25kZW5zZWQtTWVkaXVtIgogICAgICAgICB4PSIwIDMuNjg4IDcuMzc1OTk5OSAxMS4wNjQgMTQuNzUyIDE3LjAxMDQwMSAxOC43Nzg0IDIyLjAyNjQgMjQuMzg2NCAyNy42MzQzOTkgMzAuNTg2Mzk5IDMzLjgzNDQgMzYuNzg2NCAzOS4wNDQ4IDQyLjg3NjgwMSA0NS45NzI4MDEgNDkuMDY4ODAyIDUyLjMxNjc5OSA1NS41NjQ4IDU4LjgxMjgwMSA2MC4yOTI4MDEgNjMuNTQwNzk4IDY2Ljc4ODgwMyA2OC4yNjg3OTkgNzEuMzY0Nzk5IDc0LjMxNjgwMyA3Ni41NzUyMDMgNzkuNjcxMjA0IDgxLjE1MTE5OSA4Ni4wMTUxOTggODcuNDk1MjAxIDg5Ljg1NTIwMiA5Mi45NTEyMDIgOTYuMTk5MjAzIDk3Ljk2NzIwMSAxMDAuMjI1NiAxMDQuMjA5NiAxMDcuNDU3NiAxMTAuNzA1NiAxMTMuOTUzNiAxMTcuMjAxNiAxMTguNjgxNiAxMjEuOTI5NiAxMjQuMTM3NiAxMjcuMjMzNiAxMjkuMDAxNiAxMzEuMjU5OTkgMTMzLjAyOCAxMzYuMjc2IDEzOS41MjQgMTQxLjAwNCAxNDQuMjUyIDE0Ni4wMiAxNDguMjc4NCAxNTAuMDQ2NCAxNTMuMjk0NCAxNTUuNjU0NCAxNTguOTAyNCAxNjEuODU0NCAxNjUuMTAyNCAxNjguMDU0NCAxNzAuMzEyODEgMTczLjU2MDgxIDE3Ni42NTY4IDE3OC4xMzY4IDE3OS42MTY4MSAxODIuNzEyOCAxODUuODA4ODEgMTg4LjkwNDggMTkxLjg1NjggMTk0LjExNTIgMTk2LjQ3NTIgMTk5LjcyMzIxIDIwMi44MTkyIDIwNS4wNzc2MSAyMDYuNTU3NiAyMDkuODA1NiAyMTIuMTY1NiAyMTUuNDEzNiAyMTcuNjIxNiAyMjIuNDg1NiAyMjUuNzMzNiAyMjguMDkzNiAyMjkuNTczNTkgMjMyLjgyMTU5IDIzNi4wNjk2IDIzOC4zMjggMjM5LjgwOCAyNDMuMDU2IDI0NS4zMTQ0MSAyNDcuNjc0MzkgMjUwLjkyMjM5IDI1Mi40MDI0IDI1NS4zNTQ0IDI1Ny42MTI3OSAyNjAuODYwODEgMjY0LjEwODggMjY3LjM1NjgxIDI2OC44MzY3OSAyNzAuMzE2OCAyNzMuNDEyODEgMjc2LjY2MDggMjc5LjAyMDgxIDI4MC41MDA3OSAyODMuNzQ4ODEgMjg2Ljk5NjggMjg5LjI1NTE5IDI5MC43MzUyIDI5My42ODcxOSAyOTUuOTQ1NTkgMjk5LjE5MzYgMzAyLjI4OTYxIDMwNS4zODU1OSAzMDguNjMzNjEgMzEwLjg0MTYxIDMxNC4wODk2IDMxNi40NDk1OCAzMTkuNTQ1NTkgMzIxLjgwMzk5IDMyNS4wNTIgMzI4LjAwNCAzMzAuMjYyMzkgMzMzLjUxMDQxIDMzNS44NzAzOSAzMzguMTI4ODEgMzM5LjYwODggMzQxLjk2ODgxIDM0NC44NjE2IDM0Ny4xMiAzNTAuMzY4MDEgMzUzLjYxNiAzNTYuODY0MDEgMzU4LjM0Mzk5IDM1OS44MjQwMSAzNjIuOTIwMDEgMzY2LjE2OCAzNjguNTI4MDIgMzcwLjAwOCAzNzMuMjU2MDEgMzc2LjUwNCAzNzguNzYyMzkgMzgyLjAxMDQxIDM4NS4yNTgzOSAzODcuNjE4NDEgMzkwLjcxNDM5IDM5Mi40ODIzOSAzOTQuNzQwODEgMzk3LjY5MjgxIDQwMC45NDA4IDQwNC4wMzY4IDQwNy4yODQ3OSA0MDkuNTQzMjEgNDExLjAyMzE5IDQxNC4yNzEyMSA0MTYuNjMxMiA0MTkuODc5MjEgNDIyLjA4NzE5IDQyNi45NTEyIDQzMC4xOTkxOSA0MzIuNTU5MiA0MzQuMDM5MjIgNDM3LjI4NzIgNDQwLjUzNTE5IDQ0Mi43OTM2MSA0NDQuMjczNTkgNDQ3LjIyNTU5IDQ0OS40ODQwMSA0NTIuNDM2IDQ1NS42ODM5OSA0NTguOTMyMDEgNDYwLjQxMTk5IDQ2My41MDggNDY2LjYwNCA0NjguOTYzOTkgNDcxLjIyMjQxIDQ3My41ODI0IDQ3Ni44MzA0MSA0NzkuMDg4ODEgNDgyLjE4NDgxIDQ4NS40MzI4IDQ4OC42ODA3OSA0OTEuOTI4OCA0OTUuMTc2NzkiCiAgICAgICAgIHk9IjAiCiAgICAgICAgIHNvZGlwb2RpOnJvbGU9ImxpbmUiCiAgICAgICAgIGlkPSJ0c3BhbjMxIj4yMDA3IEluZm9zeXMgVGVjaG5vbG9naWVzIExpbWl0ZWQsIEJhbmdhbG9yZSwgSW5kaWEuIEluZm9zeXMgYmVsaWV2ZXMgdGhlIGluZm9ybWF0aW9uIGluIHRoaXMgcHVibGljYXRpb24gaXMgYWNjdXJhdGUgYXMgb2YgaXRzIHB1YmxpY2F0aW9uIGRhdGU7IHN1Y2ggaW5mb3JtYXRpb24gaXMgc3ViamVjdCB0byBjaGFuZ2U8L3RzcGFuPjx0c3BhbgogICAgICAgICBzdHlsZT0iZm9udC1zaXplOjhweDtmb250LXZhcmlhbnQ6bm9ybWFsO2ZvbnQtd2VpZ2h0OjUwMDt3cml0aW5nLW1vZGU6bHItdGI7ZmlsbDojZmZmZmZmO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpub256ZXJvO3N0cm9rZTpub25lO2ZvbnQtZmFtaWx5OlVuaXZlcnNDb25kZW5zZWQ7LWlua3NjYXBlLWZvbnQtc3BlY2lmaWNhdGlvbjpVbml2ZXJzQ29uZGVuc2VkLU1lZGl1bSIKICAgICAgICAgeD0iLTUuNzYwMDAwMiAtMC41OTQzOTk5OSAwLjg4MzE5OTk5IDMuMjQwNzk5OSA2LjQ4NjQwMDEgOS43MzIwMDA0IDEyLjk3NzYgMTUuMzM1MiAxNy4xOTAzOTkgMjAuNDM2MDAxIDIzLjY4MTYwMSAyNi4wMzkyIDI3LjUxNjggMzAuNjEwMzk5IDMzLjcwMzk5OSAzNS40Njk2MDEgMzcuMzI0Nzk5IDM5LjA5MDQwMSA0Mi4zMzU5OTkgNDQuNjkzNiA0Ny45MzkyMDEgNTAuODg4ODAyIDU0LjEzNDM5OSA1Ny4wODQgNTguOTM5MjAxIDYyLjE4NDc5OSA2NS4yNzgzOTcgNjguNTI0MDAyIDcxLjc2OTYgNzUuMDE1MTk4IDgwLjE4MDgwMSA4MS42NTg0MDEgODQuNzUxOTk5IDg3Ljk5NzU5NyA5MS4yNDMyMDIgOTQuMzM2OCA5Ny4yODY0IDk5LjE0MTYwMiAxMDEuNDk5MiAxMDQuNzQ0OCAxMDcuODM4NCAxMDkuNjkzNiAxMTIuOTM5MiAxMTUuMTQ0OCAxMTguMzkwNCAxMjEuNjM2IDEyMy44NDE2IDEyNS4zMTkyIDEyOC40MTI4IDEzMC43NzA0IDEzNC4wMTYwMSAxMzYuMjIxNiAxMzkuNDY3MTkgMTQxLjMyMjQgMTQzLjUyOCAxNDUuMDA1NiAxNDguMjUxMjEgMTUxLjQ5NjggMTUzLjg1NDQgMTU2LjgwNCAxNTguNjU5MTkgMTYxLjkwNDggMTY0LjI2MjQxIDE2Ni4xMTc2IDE2OC40NzUyIDE3MS43MjA3OSAxNzQuODE0NDEgMTc2LjY2OTYgMTc5LjAyNzIxIDE4MS4yMzI4IDE4NC40NzgzOSAxODcuNzI0IDE5MC44MTc2IDE5NS42NzkyIDE5OC45MjQ4IDIwMS4xMzA0IDIwNC4zNzYwMSAyMDcuMzI1NjEgMjA5LjE4MDggMjEyLjQyNjQxIDIxNS42NzIgMjE4LjkxNzYgMjIwLjc3MjggMjI0LjAxODQgMjI2LjIyNCAyMjkuNDY5NiAyMzIuNzE1MTkgMjM1Ljk2MDggMjM5LjA1NDQgMjQxLjQxMiAyNDMuMjY3MiAyNDYuNTEyOCAyNDkuNzU4NDEgMjU0LjYyIDI1Ny43MTM1OSAyNjAuNjYzMjEgMjYyLjUxODQgMjY1Ljc2NDAxIDI2OC4xMjE2MSAyNjkuOTc2ODEgMjczLjIyMjQxIDI3NS41Nzk5OSAyNzguODI1NTkgMjgxLjkxOTE5IDI4NC4xMjQ3OSAyODUuOTgwMDEgMjg5LjA3MzYxIDI5Mi4zMTkyMSAyOTcuMTgwNzkgMzAwLjQyNjM5IDMwMy42NzIgMzA2LjkxNzYgMzA4LjM5NTIgMzExLjQ4ODggMzE0LjQzODM5IDMxNi4yOTM2MSAzMjEuMTU1MjEgMzI0LjI0ODgxIDMyNy40OTQzOCAzMjkuODUxOTkgMzMxLjMyOTU5IDMzNC41NzUyIDMzNy44MjA4IDM0MC45MTQ0IDM0NC4xNiAzNDYuMDE1MiAzNDcuNDkyOCAzNTAuNjg3MTkgMzUyLjU0MjM5IDM1NC44OTk5OSAzNTguMTQ1NiAzNTkuNjIzMiAzNjIuNTcyODEgMzY0LjQyODAxIDM2Ny42NzM2MSAzNzAuOTE5MTkgMzc0LjAxMjc5IDM3Ny4yNTgzOSAzODIuMTIgMzg1LjIxMzU5IDM4OC40NTkyIDM5MC44MTY4IgogICAgICAgICB5PSI5LjE4MDAwMDMiCiAgICAgICAgIHNvZGlwb2RpOnJvbGU9ImxpbmUiCiAgICAgICAgIGlkPSJ0c3BhbjMzIj53aXRob3V0IG5vdGljZS4gSW5mb3N5cyBhY2tub3dsZWRnZXMgdGhlIHByb3ByaWV0YXJ5IHJpZ2h0cyBvZiB0aGUgdHJhZGVtYXJrcyBhbmQgcHJvZHVjdCBuYW1lcyBvZiBvdGhlciBjb21wYW5pZXMgbWVudGlvbmVkIGluIHRoaXMgZG9jdW1lbnQuPC90c3Bhbj48dHNwYW4KICAgICAgICAgc3R5bGU9ImZvbnQtc2l6ZTo4cHg7Zm9udC12YXJpYW50Om5vcm1hbDtmb250LXdlaWdodDo1MDA7d3JpdGluZy1tb2RlOmxyLXRiO2ZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZTtmb250LWZhbWlseTpVbml2ZXJzQ29uZGVuc2VkOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246VW5pdmVyc0NvbmRlbnNlZC1NZWRpdW0iCiAgICAgICAgIHg9Ii01Ljc2MDAwMDIiCiAgICAgICAgIHk9IjEuMDgiCiAgICAgICAgIGlkPSJ0c3BhbjM1Ij7CqTwvdHNwYW4+PC90ZXh0Pgo8cGF0aAogICAgICAgZD0iTSA1NC4zNiw3NC43IEwgNTU4LDc0LjciCiAgICAgICBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojZmZmZmZmO3N0cm9rZS13aWR0aDowLjIzOTk5OTk5O3N0cm9rZS1saW5lY2FwOmJ1dHQ7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwO3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2Utb3BhY2l0eToxIgogICAgICAgaWQ9InBhdGgzNyIgLz48ZwogICAgICAgaWQ9ImcyNTUyIgogICAgICAgdHJhbnNmb3JtPSJtYXRyaXgoMi41NjUwMDcxLDAsMCwyLjU2NTAwNzEsLTE3MjIuOTE3MywxNS4xMTU2NikiPjxwYXRoCiAgICAgICAgIGlkPSJwYXRoMTYxIgogICAgICAgICBzdHlsZT0iZmlsbDojMzc4MWMyO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTpub25lIgogICAgICAgICBkPSJNIDg1MS44MTMsMTc2LjMxNCBMIDg1MS44MTIsMTc2LjM3MyBMIDg1MS44MTIsMTgxLjA5NiBMIDg1Ni41MjUsMTgxLjA5NiBMIDg1Ni41MjUsMTQ2LjQ1NSBMIDg1Ni41MjcsMTQ2LjM0NyBMIDg1Ni41MjcsMTQxLjY3MyBMIDg1MS44MTIsMTQxLjY3MyBMIDg1MS44MTIsMTQ2LjM5NiBMIDg1MS44MTMsMTQ2LjQ1NSBMIDg1MS44MTMsMTc2LjMxNCIgLz48cGF0aAogICAgICAgICBpZD0icGF0aDE2MyIKICAgICAgICAgc3R5bGU9ImZpbGw6IzM3ODFjMjtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2U6bm9uZSIKICAgICAgICAgZD0iTSA4OTkuNzM2LDE1Ni4wMyBDIDg5OS44NTcsMTQ4Ljg2NSA5MDQuMjksMTQzLjEzNSA5MDkuNjM4LDE0My4yMzEgQyA5MTQuOTg1LDE0My4zMjcgOTE5LjIyMSwxNDkuMjEzIDkxOS4xLDE1Ni4zNzggQyA5MTguOTc4LDE2My41NDQgOTE0LjU0NSwxNjkuMjc0IDkwOS4xOTcsMTY5LjE3NyBDIDkwMy44NSwxNjkuMDgxIDg5OS42MTQsMTYzLjE5NSA4OTkuNzM2LDE1Ni4wMyB6IE0gOTM4Ljc1OSwxNjQuNjkzIEMgOTM4Ljg4MiwxNjQuNDIgOTM4LjU5LDE2NS4xMDEgOTM4LjU5LDE2NS4xMDEgTCA5MzguNzU5LDE2NC42OTMgeiBNIDk0MS45NzEsMTM1LjAzIEMgOTQyLjE4NywxMzUuNCA5NDIuNDg4LDEzNS45NjYgOTQyLjg0NiwxMzYuNjczIEwgOTQxLjk3MSwxMzUuMDMgeiBNIDk0Mi4yNDgsMTY3LjE2NSBDIDk0Mi4zMDUsMTY3LjAwNiA5NDIuMzcxLDE2Ni44NCA5NDIuNDQ1LDE2Ni42NjUgTCA5NDQuMDMyLDE2Mi43NTYgTCA5NDIuMjQ4LDE2Ny4xNjUgeiBNIDkyMi41LDE0Ny40ODcgQyA5MjUuNDEzLDE0NC44MjcgOTI4LjAzNiwxNDMuNDUyIDkzMS4zOSwxNDMuNDUyIEMgOTM0LjgyMywxNDMuNDI2IDkzNy44NzUsMTQ1LjExNSA5MzcuODc1LDE0OC4zNjYgQyA5MzcuODc1LDE1MS4wNzkgOTM1LjQ4NCwxNTIuNjY2IDkzMS4yMTIsMTU0LjQ4MyBDIDkyNy41OTIsMTU2LjA1OSA5MjQuODk4LDE1Ny4xNjQgOTIzLjQ5LDE1OS40NDUgQyA5MjMuNjYyLDE1OC40NTQgOTIzLjc1MiwxNTcuNDMgOTIzLjc1MiwxNTYuMzgyIEMgOTIzLjc1MiwxNDcuNTgzIDkxNy40MDgsMTQwLjQ0OSA5MDkuNTgyLDE0MC40NDkgQyA5MDEuNzU2LDE0MC40NDkgODk1LjQxMiwxNDcuNTgzIDg5NS40MTIsMTU2LjM4MiBDIDg5NS40MTIsMTYxLjY4NyA4OTcuNzE4LDE2Ni4zODYgOTAxLjI2MywxNjkuMjgyIEwgODkxLjY3NCwxNjkuMjgyIEwgODkxLjY3NCwxNDYuNDU1IEwgODkxLjY3NSwxNDYuMzY0IEwgODkxLjY3NSwxNDEuNjczIEwgODg3LjQxNiwxNDEuNjczIEwgODg3LjQxNiwxNDYuMjExIEMgODg3LjQxOSwxNDYuMjkxIDg4Ny40MiwxNDYuMzcyIDg4Ny40MiwxNDYuNDU1IEwgODg3LjQyLDE2OS4yODIgTCA4ODMuNjY1LDE2OS4yODIgTCA4ODMuNjY1LDE3Mi4xNTUgTCA4ODcuNDc1LDE3Mi4xNTUgQyA4ODcuOTY3LDE3Ny45NTEgODkxLjUzNiwxODEuMjI5IDg5Ni40NzcsMTgxLjIyOSBDIDg5OS42ODEsMTgxLjIyOSA5MDEuNDQsMTgwLjg5MyA5MDIuNDU2LDE4MC40MiBMIDkwMi40NTYsMTc2LjQ5MSBDIDkwMi40NCwxNzYuMTk4IDkwMi40NCwxNzYuMDE5IDkwMi40NCwxNzYuMDE5IEMgOTAyLjM5NiwxNzYuMDI0IDkwMi4yOTEsMTc2LjAyNiA5MDIuMjkxLDE3Ni4wMjYgQyA5MDAuNzQ5LDE3Ny40NTcgODk5LjIyOCwxNzguNTIyIDg5NS42NzUsMTc4LjUxOCBDIDg5Mi44NDUsMTc4LjUxOCA4OTAuOTczLDE3Ni4yMDUgODkxLjYyNywxNzIuMTU1IEwgOTA3LjU2NywxNzIuMTU1IEMgOTA4LjIyNiwxNzIuMjYgOTA4Ljg5OCwxNzIuMzE1IDkwOS41ODIsMTcyLjMxNSBDIDkxNS4yNTksMTcyLjMxNSA5MjAuMTU3LDE2OC41NjEgOTIyLjQxOCwxNjMuMTM5IEMgOTIyLjM5NywxNjMuNDQgOTIyLjM4NywxNjMuNzU0IDkyMi4zODcsMTY0LjA4MiBDIDkyMi4zODcsMTY5LjczOSA5MjcuODMsMTcyLjE0NSA5MzMuNDg0LDE3Mi4xMzMgQyA5MzMuNywxNzIuMTM0IDkzMy45MTIsMTcyLjEzMyA5MzQuMTIsMTcyLjEyOCBDIDkzNi4xMSwxNzIuMTYgOTM4Ljk0NSwxNzEuNTA3IDk0MC42NzYsMTcxLjA0OSBMIDk0NC4wMzIsMTYyLjc1NiBMIDk0OC44MjgsMTUwLjk4OCBMIDk0OS4zOTEsMTQ5LjA5OCBMIDk1MC4wMTgsMTUwLjk4OCBMIDk1Ni4wODMsMTY2LjA5MyBDIDk1Ny4yMDIsMTcwLjI1MiA5NjEuNjMxLDE3Mi4wNTIgOTY2LjUyMywxNzIuMDQyIEMgOTY4Ljk1NSwxNzIuMDUzIDk3MC43NTEsMTcxLjc1OCA5NzIuOTA1LDE3MC45OTYgTCA5NzIuOTA1LDE2Ni40MjggQyA5NzAuMjUzLDE2OC4zNjcgOTY4LjM1NCwxNjkuNDk0IDk2NS4zNDUsMTY5LjQ5NCBDIDk2Mi43LDE2OS40OTQgOTU5LjUyMSwxNjguMzE2IDk1OS41MjEsMTY0LjQgQyA5NTkuNDcsMTYxLjQ1NyA5NjEuMjI1LDE2MC45MTkgOTY2LjM3NSwxNTguMzQ4IEMgOTcwLjYwOCwxNTYuNDk5IDk3NC41MTMsMTU0LjQ1OCA5NzQuNTM2LDE0OS43MzEgQyA5NzQuNTM2LDE0MS44NSA5NjYuODE4LDE0MC40ODUgOTYzLjA2MSwxNDAuNDczIEMgOTU5LjcwNywxNDAuNDczIDk1Ni42MzMsMTQxLjMwNiA5NTQuOTIzLDE0Mi43MzcgTCA5NTQuOTIzLDE0Ny45NCBMIDk1NS4xOTgsMTQ3LjcxMSBDIDk1OC4yNDksMTQ0Ljg0NSA5NjAuOTQ1LDE0My4zNiA5NjQuNDI5LDE0My4zNiBDIDk2Ny44NjMsMTQzLjMzNCA5NzAuOTE0LDE0NS4wMjQgOTcwLjkxNCwxNDguMjc1IEMgOTcwLjkxNCwxNTAuOTg4IDk2OC41MjMsMTUyLjU3NSA5NjQuMjUxLDE1NC4zOTIgQyA5NjAuMTY4LDE1Ni4xNyA5NTcuNDg5LDE1Ny4zNDggOTU2LjM5NCwxNjAuMjkzIEMgOTU0LjcyOSwxNTYuMjA4IDk0Ni45ODQsMTM3LjIzMyA5NDUuMTYxLDEzMy4xNzcgTCA5NDAuOTg1LDEzMy4xNzcgTCA5NDIuODc1LDEzNi43MjcgQyA5NDMuOTIyLDEzOC44MDEgOTQ1LjQ0NSwxNDIuMDU1IDk0Ni43OTgsMTQ1LjE2OCBMIDkzOC43NTksMTY0LjY5MyBDIDkzOC43MDUsMTY0LjgxMiA5MzguNTczLDE2NS4xMTIgOTM4LjMwNCwxNjUuNzI3IEMgOTM3LjY4NywxNjcuMTQxIDkzNy4xMTMsMTY4LjQ0NyA5MzUuMzc3LDE2OS4xMDUgQyA5MzQuNDQ3LDE2OS40MiA5MzMuNDU3LDE2OS41ODUgOTMyLjMwNiwxNjkuNTg1IEMgOTI5LjY2MSwxNjkuNTg1IDkyNi4yNzgsMTY4LjQwNyA5MjYuMjc4LDE2NC40OTEgQyA5MjYuMjI3LDE2MS41NDggOTI4LjE4NSwxNjEuMDEgOTMzLjMzNiwxNTguNDQgQyA5MzcuNTY5LDE1Ni41OSA5NDEuNDc0LDE1NC41NDkgOTQxLjQ5NywxNDkuODIyIEMgOTQxLjQ5NywxNDEuOTQxIDkzMy43NzgsMTQwLjU3NyA5MzAuMDIxLDE0MC41NjQgQyA5MjcuMDM5LDE0MC41NjQgOTI0LjI3NywxNDEuMjIzIDkyMi41LDE0Mi4zNzUgTCA5MjIuNSwxNDcuNDg3IiAvPjxwYXRoCiAgICAgICAgIGlkPSJwYXRoMTY1IgogICAgICAgICBzdHlsZT0iZmlsbDojMzc4MWMyO2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTpub25lIgogICAgICAgICBkPSJNIDg2NS4zMiwxNzEuODYxIEwgODY1LjM3MiwxNjguNDEzIEwgODY1LjM2OSwxNjguMTgxIEwgODY1LjQxNSwxNjguMTgyIEMgODY1LjQ3LDE2OC4zMjYgODY1LjU0NCwxNjguNDQ4IDg2NS42MTQsMTY4LjUzOSBDIDg2Ny4zNDUsMTcwLjQwNiA4NjkuNTI3LDE3Mi4yNjEgODc0LjcxMywxNzIuMjYxIEMgODc5LjY3NywxNzIuMjYxIDg4Mi44OSwxNjguMDE4IDg4My4wMTksMTY1LjM0NyBMIDg4My4wMjQsMTQ2LjQ1NSBMIDg4My4wMjQsMTQ2LjM2MSBMIDg4My4wMjQsMTQxLjY3MyBMIDg3OC43NywxNDEuNjczIEwgODc4Ljc3LDE0Ny4zMDYgTCA4NzguNzY5LDE2My4zODkgQyA4NzguNzY5LDE2Ni43MTkgODc1Ljg2NCwxNjkuMTI3IDg3Mi4zMDgsMTY5LjEyNyBDIDg2OS4zNTIsMTY5LjEyNyA4NjUuNTU4LDE2Ni40NTEgODY1LjQzMiwxNjMuNzQyIEwgODY1LjQzMiwxNDYuNDUgTCA4NjUuNDM0LDE0Ni4zMjMgTCA4NjUuNDM0LDE0MS42NjkgTCA4NjEuMTc4LDE0MS42NjkgTCA4NjEuMTc4LDE2Ny44OTEgTCA4NjEuMTc5LDE3MS44NjEgTCA4NjUuMzIsMTcxLjg2MSIgLz48L2c+PC9nPjwvc3ZnPg=="><div><small>Aug 2021 – Dec 2022</small><br><strong>Infosys · Senior Software Developer</strong></div></div><p>I modernized the entire frontend codebase for T-Mobile’s firewall automation application, improving the performance of its user interface.</p>
+<ul class="stack" aria-label="Tech stack"><li>Angular</li><li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li></ul></article>
+<article><div class="job-head"><img alt="" class="brand Ewigtech" src="data:image/png;base64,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"><div><small>Jan 2019 – May 2021</small><br><strong>Ewigtech · Software Developer</strong></div></div><p>I built fleet management applications that helped small and midsize logistics companies manage drivers and inventory, track expenses, and monitor fleet operations through a visual dashboard.</p>
+<ul class="stack" aria-label="Tech stack"><li>JavaScript</li><li>TypeScript</li><li>Angular</li><li>Node.js</li></ul></article>
+</div></section>
+<section id="projects">
+<div class="label">Projects</div>
+<h2>Video Call App</h2>
+<p>I built a video calling app with React and Node.js. Socket.IO handles signaling so two browsers can connect directly through PeerJS.</p>
+<aside><a href="https://video-chat-ui.onrender.com">Open app<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></a><a href="https://github.com/shivaji33/video-chat-ui">View source<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a></aside>
+</section>
+<section id="education">
+<h2 class="label">Education</h2>
+<div class="job-head"><img class="brand" alt="GIET" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCI+PGcgZmlsbD0iIzI1M2I4NSI+PHBhdGggZD0iTTEgMTUgMzAgMyA1OSAxNSAzMCAyN1pNMTMgMjN2OXExNyA5IDM0IDB2LTlsLTE3IDdaIi8+PHBhdGggZD0iTTU0IDE2djE1IiBzdHJva2U9IiMyNTNiODUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iMzIiIHI9IjMiLz48dGV4dCB4PSIzMCIgeT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxOSI+R0lFVDwvdGV4dD48L2c+PC9zdmc+"><div><strong>B.Tech in Electronics and Communication Engineering</strong>
+<p>Godavari Institute of Engineering and Technology, Rajamahendravaram</p>
+</div></div>
+</section>
+</main>
+<footer id="contact"><a href="mailto:naidupilla84@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3ZM3 6l9 7 9-7"/></svg>Email</a><a href="https://in.linkedin.com/in/spilla8"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4v.2M10 20V9m0 5a5 5 0 0 1 10 0v6"/></svg>LinkedIn</a><a href="https://github.com/shivaji33"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4q0-1 1-2c-5-.5-7-3-7-6q0-2 2-4-.6-1-.2-4 2 0 4.2 2 3-1 6 0 2-2 4.2-2 .4 3-.2 4 2 2 2 4c0 3-2 5.5-7 6q1 1 1 2v4M9 20c-5 1-4-3-7-3"/></svg>GitHub</a><a href="https://wa.me/918142782874"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.3-4.6A9 9 0 1 1 8 20ZM9 8q-1 0-1 1c0 3 4 7 7 7q1 0 1-1l-2-1.5-1 1Q10 13 9.5 11l1-1Z"/></svg>WhatsApp</a><a class="back-top" href="#home" aria-label="Back to top"><span>Back to top</span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+<script>
+const themeButton=document.querySelector('#theme');
+function syncTheme(){
+ applyTheme();
+ const dark=document.documentElement.dataset.theme==='dark';
+ themeButton.setAttribute('aria-pressed',String(dark));
+ themeButton.title=dark?'Switch to light mode':'Switch to dark mode';
+}
+syncTheme();
+themeButton.onclick=()=>{
+ preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ syncTheme();
+ try{localStorage.setItem('portfolio-theme',preference)}catch{}
+};
+const sections=[...document.querySelectorAll('nav a')];
+function markSection(){
+ const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+ const active=atEnd?sections.at(-1):sections.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.35).pop();
+ for(const a of sections){
+  if(a===active)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ }
+}
+addEventListener('scroll',markSection,{passive:true});
+addEventListener('resize',markSection);
+markSection();
+const trigger=document.querySelector('#toggle'),menu=document.querySelector('nav');
+function expand(open){menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open))}
+matchMedia('(min-width:760px)').addEventListener('change',()=>expand(false));
+trigger.onclick=()=>expand(menu.hidden);
+document.addEventListener('click',e=>{if(!trigger.contains(e.target))expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){expand(false);trigger.focus()}});
+const jobs=document.querySelector('#jobs');
+const views=[...document.querySelectorAll('[data-view]')];
+function setLayout(layout){
+ if(!views.some(button=>button.dataset.view===layout))return;
+ jobs.dataset.layout=layout;
+ for(const button of views)button.setAttribute('aria-pressed',String(button.dataset.view===layout));
+}
+for(const button of views)button.onclick=()=>{
+ setLayout(button.dataset.view);
+ try{localStorage.setItem('workLayoutV2',jobs.dataset.layout)}catch{}
+};
+try{setLayout(localStorage.getItem('workLayoutV2'))}catch{}
+</script>
 </html>
