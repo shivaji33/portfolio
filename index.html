@@ -153,33 +153,23 @@ footer .back-top{justify-content:center;gap:8px;padding:0 16px;border-radius:30p
 html[data-theme=light] .sun,html[data-theme=dark] .moon{display:none}
 @media(max-width:390px){header{gap:7px;padding-inline:7px}}
 @media(max-width:345px){header .pill{font-size:12px;padding-inline:9px}}
-html[data-theme=dark]{color-scheme:dark;background:#0d0d12;color:#f5f5f6}
+html[data-theme=dark]{color-scheme:dark;background:#111214;color:#f5f5f6}
 [data-theme=dark] body{color:inherit}
-[data-theme=dark] header{background:#191920fa;border-color:#393a40;box-shadow:0 8px 26px #0005}
+[data-theme=dark] header{background:#1c1d20fa;border-color:#393a40;box-shadow:0 8px 26px #0005}
 @media(max-width:759.98px){[data-theme=dark] nav{background:#202125;box-shadow:0 8px 28px #0006}}
 [data-theme=dark] :is(#theme,#toggle,.views,nav a:hover){background:#2d2e33}
 [data-theme=dark] :is(em,p,small,.label,.views button){color:#bdbec6}
-[data-theme=dark] :is(a:hover,button:hover,.role a){color:#c4b5fd}
+[data-theme=dark] :is(a:hover,button:hover,.role a){color:#9bbcff}
 [data-theme=dark] :is(#theme:hover,.views button:hover,.views [aria-pressed=true]){color:white;background:#46474e}
 [data-theme=dark] :is(section,footer,article){border-color:#303137}
 [data-theme=dark] .stack li{background:#222328;color:#d8d9df;border-color:#34353c}
 [data-theme=dark] :is(.pill,.back-top){background:#f4f4f5;color:#161719}
 [data-theme=dark] :is(.pill,.back-top):hover{background:#dcdde2}
 [data-theme=dark] #jobs[data-layout=timeline] article:not(:last-child):before{background:#474850}
-[data-theme=dark] #jobs[data-layout=timeline] article:after{background:#0d0d12;border-color:#8d8e98}
-[data-theme=dark] #jobs[data-layout=timeline] article.current:after,[data-theme=dark] #jobs[data-layout=list] .current small:before{background:#34d399;border-color:#34d399;box-shadow:0 0 0 4px #1a392b}
-html{--accent:#6941bf;--on-accent:white;--ink:#6540ac;--tint:#f6f2ff;--edge:#e7dffa;--glow:#ab83ff24}
-html[data-theme=dark]{--accent:#b398ff;--on-accent:#170d30;--ink:#c9b6ff;--tint:#201b2e;--edge:#372c50;--glow:#8451ff29}
-body{background:radial-gradient(ellipse min(650px,95vw) 325px at 50% 215px,var(--glow),transparent) no-repeat}
-html[data-theme] :is(em,.label,aside a,.role a,nav a[aria-current],#theme){color:var(--ink)}
-html[data-theme] :is(#home .pill,.views button[aria-pressed=true],footer .back-top){background:var(--accent);color:var(--on-accent)}
-#home .pill{box-shadow:0 5px 24px #8451ff26}
-html[data-theme] .stack li{background:var(--tint);border-color:var(--edge);color:var(--ink)}
-html[data-theme] nav a[aria-current]{background:var(--tint)}
-html[data-theme] :is(nav a,.home-name,footer a:not(.back-top),aside a):hover{color:var(--accent)}
-html[data-theme] #home .pill:hover{filter:brightness(1.08)}
-:focus-visible{outline-color:var(--accent)}
-::selection{background:var(--accent);color:var(--on-accent)}
+[data-theme=dark] #jobs[data-layout=timeline] article:after{background:#111214;border-color:#8d8e98}
+[data-theme=dark] #jobs[data-layout=timeline] article.current:after,[data-theme=dark] #jobs[data-layout=list] .current small:before{background:#49d98c;border-color:#49d98c;box-shadow:0 0 0 4px #1a392b}
+nav a[aria-current]{background:#f5f5f6}
+[data-theme=dark] nav a[aria-current]{background:#2d2e33}
 @keyframes current-role-pulse{
   0%{box-shadow:0 0 0 3px var(--halo),0 0 0 3px var(--pulse)}
   75%,100%{box-shadow:0 0 0 3px var(--halo),0 0 0 11px transparent}
