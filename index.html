@@ -122,7 +122,7 @@ article:last-child{padding-bottom:0}
 header{width:max-content;max-width:94%;gap:16px;padding-inline:12px}
 header .pill{white-space:nowrap}
 nav{left:0;right:auto}
-@media(min-width:760px){
+@media(min-width:930px){
  #toggle{display:none}
  header{gap:10px;padding:9px 10px 9px 14px}
  nav[hidden],nav{display:flex;position:static;width:auto;max-height:none;overflow:visible;background:none;box-shadow:none;padding:0}
@@ -131,7 +131,7 @@ nav{left:0;right:auto}
 .home-name{display:flex;align-items:center;gap:7px;white-space:nowrap;min-height:44px;font-weight:700;letter-spacing:-.35px}
 
 .home-name .full{display:none}
-@media(min-width:980px){.home-name .full{display:inline}.home-name .short{display:none}}
+@media(min-width:1100px){.home-name .full{display:inline}.home-name .short{display:none}}
 @media(max-width:365px){header{gap:9px;padding-inline:8px}}
 aside a,footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 aside svg,footer svg,.pill svg{flex:none;stroke-width:1.9}
@@ -156,7 +156,7 @@ html[data-theme=light] .sun,html[data-theme=dark] .moon{display:none}
 html[data-theme=dark]{color-scheme:dark;background:#161a1d;color:#fffffe}
 [data-theme=dark] body{color:inherit}
 [data-theme=dark] header{background:#1c1d20fa;border-color:#393a40;box-shadow:0 8px 26px #0005}
-@media(max-width:759.98px){[data-theme=dark] nav{background:#202125;box-shadow:0 8px 28px #0006}}
+@media(max-width:929.98px){[data-theme=dark] nav{background:#202125;box-shadow:0 8px 28px #0006}}
 [data-theme=dark] :is(#theme,#toggle,.views,nav a:hover){background:#2d2e33}
 [data-theme=dark] :is(em,p,small,.label,.views button){color:#bdbec6}
 [data-theme=dark] :is(a:hover,button:hover,.role a){color:#9bbcff}
@@ -209,10 +209,27 @@ html[data-theme=dark] .views button[aria-pressed=true]{color:#28101a}
 .call-preview img{display:block;width:100%;height:auto}
 .call-preview+h2{margin-top:20px;font:inherit;font-weight:700;letter-spacing:normal}
 @media(prefers-reduced-motion:no-preference){.call-preview img{transition:transform .3s ease}.call-preview:hover img{transform:scale(1.025)}}
+.identity{display:flex;align-items:center;gap:14px}
+#india-clock{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;border-left:1px solid #8886;padding-left:14px;color:#59595e}
+[data-theme=dark] #india-clock{color:#c6c6ce}
+@media(max-width:520px){
+ .identity{flex-direction:column;align-items:flex-start;gap:2px;line-height:1.3}
+ .identity .home-name{min-height:0;font-size:15px}
+ #india-clock{padding:0;border:0;font-size:11px}
+ header{gap:8px;padding-inline:8px}
+}
+@media(max-width:365px){
+ header{gap:4px;padding-inline:5px;max-width:98%}
+ header .pill{font-size:12px;padding-inline:7px}
+ #india-clock{font-size:10px}
+}
+@media(max-width:345px){#india-clock{font-size:10px;letter-spacing:-.25px}header{gap:2px}header .pill{padding-inline:5px}}
+@media(min-width:930px) and (max-width:1140px){nav a{padding-inline:8px}}
 </style>
 <header>
 <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
-<a class="home-name" href="#home" ><span class="full">Sanyasinaidu (Shivaji) Pilla</span><span class="short">Shivaji</span></a>
+<div class="identity"><a class="home-name" href="#home" ><span class="full">Sanyasinaidu (Shivaji) Pilla</span><span class="short">Shivaji</span></a>
+<time id="india-clock" title="India Standard Time"></time></div>
 <nav id="menu" hidden><a href="#timeline">Work Experience</a><a href="#projects">Personal Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 <button id="theme" aria-label="Dark mode" aria-pressed="false">
 <svg class="moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
@@ -259,6 +276,19 @@ html[data-theme=dark] .views button[aria-pressed=true]{color:#28101a}
 </main>
 <footer id="contact"><a href="mailto:naidupilla84@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3ZM3 6l9 7 9-7"/></svg>Email</a><a href="https://in.linkedin.com/in/spilla8"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4v.2M10 20V9m0 5a5 5 0 0 1 10 0v6"/></svg>LinkedIn</a><a href="https://github.com/shivaji33"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-4q0-1 1-2c-5-.5-7-3-7-6q0-2 2-4-.6-1-.2-4 2 0 4.2 2 3-1 6 0 2-2 4.2-2 .4 3-.2 4 2 2 2 4c0 3-2 5.5-7 6q1 1 1 2v4M9 20c-5 1-4-3-7-3"/></svg>GitHub</a><a href="https://wa.me/918142782874"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.3-4.6A9 9 0 1 1 8 20ZM9 8q-1 0-1 1c0 3 4 7 7 7q1 0 1-1l-2-1.5-1 1Q10 13 9.5 11l1-1Z"/></svg>WhatsApp</a><a class="back-top" href="#home" aria-label="Back to top"><span>Back to top</span><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
 <script>
+const clock=document.querySelector('#india-clock');
+const ist={timeZone:'Asia/Kolkata'};
+const dayFormat=new Intl.DateTimeFormat('en-GB',{...ist,day:'numeric',month:'short'});
+const timeFormat=new Intl.DateTimeFormat('en-GB',{...ist,hour:'numeric',minute:'2-digit',hourCycle:'h12'});
+function refreshClock(){
+ const now=new Date();
+ if(clock.dateTime.slice(0,16)===now.toISOString().slice(0,16))return;
+ clock.dateTime=now.toISOString();
+ clock.textContent=dayFormat.format(now)+' · '+timeFormat.format(now).toUpperCase().replace(/\s+/g,' ');
+}
+refreshClock();
+setInterval(refreshClock,1000);
+document.addEventListener('visibilitychange',refreshClock);
 const themeButton=document.querySelector('#theme');
 function syncTheme(){
  applyTheme();
@@ -286,7 +316,7 @@ addEventListener('resize',markSection);
 markSection();
 const trigger=document.querySelector('#toggle'),menu=document.querySelector('nav');
 function expand(open){menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open))}
-matchMedia('(min-width:760px)').addEventListener('change',()=>expand(false));
+matchMedia('(min-width:930px)').addEventListener('change',()=>expand(false));
 trigger.onclick=()=>expand(menu.hidden);
 document.addEventListener('click',e=>{if(!trigger.contains(e.target))expand(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){expand(false);trigger.focus()}});
